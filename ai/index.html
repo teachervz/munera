@@ -701,6 +701,55 @@ html,body{background:#03050F}
 #vidModal .vbox{position:relative;width:min(1100px,90vw);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#000}
 #vidModal video{display:block;width:100%;max-height:80vh}
 #vidModal .vclose{position:absolute;top:12px;left:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:22px;font-weight:800;cursor:pointer}
+
+/* =========================================================
+   🏆 لوحة نقاط المجموعات (زر 🏆 أو حرف G)
+   ========================================================= */
+#scoreboard{position:fixed;right:14px;bottom:14px;z-index:55;display:flex;gap:6px;align-items:center;direction:rtl;
+  background:rgba(14,12,40,.82);backdrop-filter:blur(10px);padding:6px 8px;border-radius:999px;border:1px solid rgba(148,163,255,.35);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .3s, transform .3s}
+#scoreboard.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+#scoreboard .sb-g{display:flex;align-items:center;gap:6px;border:0;cursor:pointer;color:#fff;font-weight:800;font-family:var(--font-head);
+  font-size:clamp(13px,1vw,17px);padding:5px 6px 5px 12px;border-radius:999px;background:color-mix(in srgb,var(--gc) 26%,transparent);
+  box-shadow:inset 0 0 0 2px var(--gc);position:relative}
+#scoreboard .sb-g:hover{background:color-mix(in srgb,var(--gc) 45%,transparent)}
+#scoreboard .sb-g b{min-width:30px;padding:2px 8px;border-radius:999px;background:var(--gc);color:#0B0A24;font-variant-numeric:tabular-nums;text-align:center}
+#scoreboard .sb-g.lead::after{content:"👑";position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:18px}
+#scoreboard .sb-g.bump{animation:sbBump .5s}
+@keyframes sbBump{40%{transform:scale(1.18)}}
+#scoreboard .sb-tool{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:15px}
+#scoreboard .sb-tool:hover{background:rgba(255,255,255,.28)}
+#scoreboard.minus .sb-g{box-shadow:inset 0 0 0 2px #F87171}
+#controls #btnScore.on{background:var(--amber)}
+
+/* نافذة «أي مجموعة جاوبت؟» */
+#award{position:fixed;inset:0;z-index:75;display:none;align-items:center;justify-content:center;background:rgba(3,5,15,.55);direction:rtl}
+#award.show{display:flex;animation:inFade .25s both}
+#award .aw-box{background:#fff;border-radius:30px;padding:28px 34px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);width:min(860px,92vw)}
+#award h3{margin:0 0 20px;font-family:var(--font-head);font-size:clamp(24px,2.3vw,40px);color:var(--ink)}
+#award .aw-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#award .aw-g{border:0;cursor:pointer;border-radius:22px;padding:18px 8px;font-weight:800;font-family:var(--font-head);font-size:clamp(16px,1.4vw,24px);
+  color:#0B0A24;background:var(--gc);box-shadow:0 6px 0 color-mix(in srgb,var(--gc) 60%,#000);display:flex;flex-direction:column;align-items:center;gap:4px}
+#award .aw-g span{font-size:clamp(30px,2.6vw,46px)}
+#award .aw-g small{font-size:.75em;opacity:.75}
+#award .aw-g:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--gc) 60%,#000)}
+#award .aw-skip{margin-top:18px;border:0;background:none;color:var(--muted);font-size:18px;font-weight:700;cursor:pointer;font-family:inherit}
+@media (max-width:700px){ #award .aw-row{grid-template-columns:repeat(2,1fr)} }
+
+/* شريحة إعلان المجموعة الفائزة */
+.win-wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+.win-podium{display:flex;align-items:flex-end;justify-content:center;gap:34px;height:560px}
+.win-col{width:300px;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transform:translateY(60px);transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.win-col.show{opacity:1;transform:none}
+.win-col .wn{font-family:var(--font-head);font-size:36px;font-weight:800;color:var(--on);text-align:center}
+.win-col .wi{font-size:70px}
+.win-col .bar{width:100%;border-radius:26px 26px 10px 10px;background:linear-gradient(180deg,var(--gc),color-mix(in srgb,var(--gc) 45%,#0B1030));
+  box-shadow:0 0 40px color-mix(in srgb,var(--gc) 55%,transparent);display:flex;align-items:flex-start;justify-content:center;padding-top:16px;
+  font-family:var(--font-head);font-size:58px;font-weight:900;color:#0B0A24;min-height:90px}
+.win-col.first .wn{font-size:46px}
+.win-col.first .wi::before{content:"👑";display:block;font-size:80px;text-align:center;animation:floaty 2.4s ease-in-out infinite}
+.win-msg{font-family:var(--font-head);font-size:58px;font-weight:900;text-align:center;min-height:90px;color:var(--on)}
+.win-msg .hl{font-size:66px}
 </style>
 </head>
 <body>
@@ -718,8 +767,11 @@ html,body{background:#03050F}
   <button id="btnClap" title="تصفيق (ت)">👏</button>
   <button id="btnFull" title="ملء الشاشة (F)">⛶</button>
   <button id="btnNotes" title="ملاحظات المعلمة (N)">📝</button>
+  <button id="btnScore" title="نقاط المجموعات (G)">🏆</button>
 </nav>
-<div id="hint"><bdi><b>Space</b> = التالي</bdi> &nbsp;|&nbsp; <bdi><b dir="ltr">← →</b> للتنقل</bdi> &nbsp;|&nbsp; <bdi><b>ت</b> = تصفيق</bdi> &nbsp;|&nbsp; <bdi><b>F</b> = ملء الشاشة</bdi></div>
+<div id="scoreboard" aria-label="نقاط المجموعات"></div>
+<div id="award" role="dialog" aria-label="أي مجموعة جاوبت؟"></div>
+<div id="hint"><bdi><b>Space</b> = التالي</bdi> &nbsp;|&nbsp; <bdi><b dir="ltr">← →</b> للتنقل</bdi> &nbsp;|&nbsp; <bdi><b>ت</b> = تصفيق</bdi> &nbsp;|&nbsp; <bdi><b>F</b> = ملء الشاشة</bdi> &nbsp;|&nbsp; <bdi><b>G</b> = نقاط المجموعات</bdi></div>
 <aside id="notes"></aside>
 <canvas id="fx"></canvas>
 <div id="clapLayer"></div>
@@ -753,6 +805,14 @@ const LESSON = {
 
 /* خطوات تعلّم الآلة — تُستخدم في شريحة الشرح وفي لعبة الترتيب معًا
    i: الأيقونة | t: اسم الخطوة | d: معناها | ex: مثال الرسائل الاحتيالية | a: التشبيه بالطبخ */
+/* 🏆 المجموعات: غيّري الأسماء أو الرموز أو الألوان من هنا */
+const GROUPS = [
+  { name:'فريق الروبوت',    icon:'🤖', color:'#38BDF8' },
+  { name:'فريق المسيّرة',    icon:'🚁', color:'#F472B6' },
+  { name:'فريق البيانات',    icon:'📊', color:'#34D399' },
+  { name:'فريق الخوارزمية',  icon:'⚙️', color:'#FBBF24' }
+];
+
 const ML_STEPS = [
   {i:'📦', t:'بيانات خام', d:'البيانات كما جُمعت أول مرة، كثيرة وغير مرتّبة.', ex:'آلاف الرسائل كما وصلت إلى الجوالات.', a:'🥕 مكوّنات اشتريناها من السوق'},
   {i:'🗂️', t:'هيكل البيانات', d:'تنظيم البيانات في شكل مرتّب (مثل جدول) يفهمه الحاسب.', ex:'جدول: نص الرسالة | عدد الروابط | هل هي احتيالية؟', a:'🧺 ترتيب المكوّنات على الطاولة'},
@@ -1173,6 +1233,11 @@ const SLIDES = [
     notes:'اطلبي من الطالبات رفع أيديهن لكل مستوى فهم، واضغطي الزر لعدّهن (التقييم الذاتي).' },
 
   /* 36) الختام */
+  /* إعلان المجموعة الفائزة (النقاط تُحسب تلقائيًا من لوحة المجموعات) */
+  { type:'winner', anim:'zoom', stage:'تكريم المجموعات', strategy:'🏆 المنافسة الإيجابية',
+    title:'من هي <span class="hl">المجموعة الفائزة</span>؟ 🥁',
+    notes:'اضغطي «اكشفي النتيجة» (أو حرف Enter) فتظهر المجموعات من الأقل نقاطًا إلى الأعلى، ثم يُعلن اسم الفائزة. يمكنك تعديل النقاط من اللوحة أسفل يمين الشاشة قبل الكشف.' },
+
   { type:'closing', anim:'zoom', stage:'الواجب والختام', strategy:'🚀 تحفيز',
     title:'',
     homework:[
@@ -1699,7 +1764,7 @@ const T = {
     init:(el,s,ctx)=>{
       const fb=$('.fb',el), box=$('.opts',el);
       const pick=i=>{ const b=$$('.opt',el)[i]; if(!b || box.classList.contains('solved') || b.classList.contains('wrong')) return;
-        if(i===s.answer){ b.classList.add('correct'); box.classList.add('solved'); celebrate(); FX.claps(b);
+        if(i===s.answer){ b.classList.add('correct'); box.classList.add('solved'); celebrate(); FX.claps(b); Score.ask();
           fb.innerHTML=`<span class="good">أحسنتِ! 👏 إجابة صحيحة</span>${s.explain?`<small>💡 ${s.explain}</small>`:''}`; }
         else { b.classList.add('wrong','shake'); setTimeout(()=>b.classList.remove('shake'),500); Sound.wrong();
           fb.innerHTML='<span class="bad">حاولي مرة أخرى 💜</span>'; } };
@@ -1881,7 +1946,7 @@ const T = {
         $('.fb',el).innerHTML=res[cur]===true?'<span class="good">أحسنتِ! 👏 إجابة صحيحة</span>'+(it.fix?`<small>💡 ${it.fix}</small>`:''):'';
         $$('.dots i',el).forEach((d,i)=>{ d.className=(i===cur?'cur ':'')+(res[i]===true?'r':res[i]===false?'w':''); }); };
       const answer=v=>{ const it=s.items[cur]; if(res[cur]===true) return;
-        if(v===it.a){ res[cur]=true; celebrate(); } else { res[cur]=false; Sound.wrong(); $('.tf-card',el).classList.add('shake'); setTimeout(()=>$('.tf-card',el).classList.remove('shake'),500); }
+        if(v===it.a){ res[cur]=true; celebrate(); Score.ask(); } else { res[cur]=false; Sound.wrong(); $('.tf-card',el).classList.add('shake'); setTimeout(()=>$('.tf-card',el).classList.remove('shake'),500); }
         show(); if(v!==it.a) $('.fb',el).innerHTML='<span class="bad">حاولي مرة أخرى 💜</span>';
         if(res.every(r=>r===true)) setTimeout(()=>{ clap(); toast('🏆 أنهيتِ جميع العبارات بنجاح!'); },700); };
       $('.yes',el).onclick=()=>answer(true); $('.no',el).onclick=()=>answer(false);
@@ -1947,6 +2012,40 @@ const T = {
       <div class="votes st"><span class="mid" style="font-weight:800">كيف فهمكِ اليوم؟</span>${s.votes.map(v=>`<button class="vote">${v} <b>0</b></button>`).join('')}<button class="btn sm soft rst">🔄</button></div></div>`,
     init:el=>{ $$('.vote',el).forEach(v=>v.onclick=()=>{ const b=$('b',v); b.textContent=+b.textContent+1; Sound.pop(); });
       $('.rst',el).onclick=()=>$$('.vote b',el).forEach(b=>b.textContent=0); }
+  },
+
+  /* ---------- إعلان المجموعة الفائزة ---------- */
+  winner:{
+    html:s=>`${head(s)}<div class="s-body"><div class="win-wrap">
+      <div class="win-podium"></div>
+      <div class="win-msg"></div>
+      <button class="btn amber reveal" style="font-size:40px;padding:16px 50px">🥁 اكشفي النتيجة</button>
+    </div></div>`,
+    init:(el,s,ctx)=>{
+      let timers=[];
+      const reset=()=>{ timers.forEach(clearTimeout); timers=[]; $('.win-podium',el).innerHTML=''; $('.win-msg',el).innerHTML=''; $('.reveal',el).style.display=''; };
+      const reveal=()=>{
+        reset(); $('.reveal',el).style.display='none';
+        const max=Math.max(...Score.pts,0), list=GROUPS.map((g,i)=>({...g,p:Score.pts[i]}));
+        const order=[...list].sort((a,b)=>b.p-a.p), shown=[order[3],order[1],order[0],order[2]].filter(Boolean);   // ترتيب المنصة: الأول في الوسط
+        $('.win-podium',el).innerHTML=shown.map(g=>`<div class="win-col${g.p===max&&max>0?' first':''}" style="--gc:${g.color}">
+          <div class="wi">${g.icon}</div><div class="wn">${esc(g.name)}</div>
+          <div class="bar" style="height:${80+(max?g.p/max:0)*300}px">${g.p}</div></div>`).join('');
+        const cols=$$('.win-col',el), seq=[...cols].sort((a,b)=>+$('.bar',a).textContent - +$('.bar',b).textContent);
+        seq.forEach((c,k)=>timers.push(setTimeout(()=>{ c.classList.add('show'); Sound.tick(); }, 700+k*900)));
+        timers.push(setTimeout(()=>{
+          const top=list.filter(g=>g.p===max);
+          if(max===0) $('.win-msg',el).innerHTML='لم تُسجَّل نقاط بعد 😅 أضيفي النقاط من لوحة 🏆';
+          else { $('.win-msg',el).innerHTML = top.length===1
+              ? `🎉 الفائزة: <span class="hl">${esc(top[0].name)}</span> ${top[0].icon}`
+              : `🤝 تعادل بين: <span class="hl">${top.map(g=>esc(g.name)).join(' و ')}</span>`;
+            Sound.bell(); FX.confetti(220); setTimeout(()=>{ clap(); FX.confetti(160); },900); }
+        }, 700+seq.length*900+400));
+      };
+      $('.reveal',el).onclick=reveal;
+      ctx.keys=k=>{ if(k==='Enter'){ reveal(); return true; } };
+      ctx.onLeave.push(reset);
+    }
   },
 
   /* ---------- الختام ---------- */
@@ -2044,6 +2143,42 @@ function openTraining(file){
 }
 function closeTraining(){ const m=$('#trainModal'); if(!m) return; $('iframe',m)?.remove(); m.classList.remove('show'); }   // حذف الإطار يوقف الكاميرا
 
+/* ---------- 🏆 نقاط المجموعات ---------- */
+const Score = {
+  KEY:'ai-lesson-group-scores', pts:GROUPS.map(()=>0), minus:false,
+  load(){ try{ const v=JSON.parse(localStorage.getItem(this.KEY)||'null'); if(Array.isArray(v)&&v.length===GROUPS.length) this.pts=v.map(n=>Math.max(0,+n||0)); }catch(e){} },
+  save(){ try{ localStorage.setItem(this.KEY, JSON.stringify(this.pts)); }catch(e){} },
+  build(){
+    this.load();
+    const sb=$('#scoreboard');
+    sb.innerHTML=GROUPS.map((g,i)=>`<button class="sb-g" data-i="${i}" style="--gc:${g.color}" title="${esc(g.name)}: اضغطي لإضافة نقطة">${g.icon} ${esc(g.name)} <b>0</b></button>`).join('')
+      +`<button class="sb-tool sb-minus" title="وضع الخصم: الضغط على مجموعة يخصم نقطة">➖</button><button class="sb-tool sb-reset" title="تصفير النقاط لبدء حصة جديدة">↺</button>`;
+    $$('.sb-g',sb).forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(this.minus){ this.add(i,-1); this.setMinus(false); } else this.add(i,1); });
+    $('.sb-minus',sb).onclick=()=>this.setMinus(!this.minus);
+    $('.sb-reset',sb).onclick=()=>{ if(confirm('تصفير نقاط جميع المجموعات لبدء حصة جديدة؟')){ this.pts=this.pts.map(()=>0); this.save(); this.render(); toast('↺ تم تصفير النقاط'); } };
+    const aw=$('#award');
+    aw.innerHTML=`<div class="aw-box"><h3>🎉 إجابة صحيحة! أي مجموعة جاوبت؟</h3><div class="aw-row">${GROUPS.map((g,i)=>`<button class="aw-g" data-i="${i}" style="--gc:${g.color}"><span>${g.icon}</span>${esc(g.name)}<small>${i+1}</small></button>`).join('')}</div><button class="aw-skip">تخطّي (Esc)</button></div>`;
+    $$('.aw-g',aw).forEach(b=>b.onclick=()=>{ this.close(); this.add(+b.dataset.i,1); });
+    $('.aw-skip',aw).onclick=()=>this.close();
+    aw.onclick=e=>{ if(e.target===aw) this.close(); };
+    $('#btnScore').onclick=()=>this.toggle();
+    this.render(); $('#btnScore').classList.add('on');
+  },
+  render(){ const max=Math.max(...this.pts);
+    $$('#scoreboard .sb-g').forEach((b,i)=>{ $('b',b).textContent=this.pts[i]; b.classList.toggle('lead', max>0 && this.pts[i]===max); }); },
+  add(i,d){ this.pts[i]=Math.max(0,this.pts[i]+d); this.save(); this.render();
+    const b=$$('#scoreboard .sb-g')[i];
+    if(d>0){ Sound.success(); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); FX.claps(b);
+      toast(`${GROUPS[i].icon} +1 لـ ${esc(GROUPS[i].name)}`); }
+    else toast(`➖ خُصمت نقطة من ${esc(GROUPS[i].name)}`); },
+  setMinus(on){ this.minus=on; $('#scoreboard').classList.toggle('minus',on); if(on) toast('➖ اضغطي على المجموعة لخصم نقطة'); },
+  toggle(){ const h=$('#scoreboard').classList.toggle('hide'); $('#btnScore').classList.toggle('on',!h); },
+  ask(){ setTimeout(()=>$('#award').classList.add('show'), 1100); },
+  close(){ $('#award').classList.remove('show'); },
+  isOpen(){ return $('#award').classList.contains('show'); }
+};
+Score.build();
+
 /* ---------- لوحة المفاتيح ---------- */
 document.addEventListener('keydown', e=>{
   const typing = /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
@@ -2057,6 +2192,12 @@ document.addEventListener('keydown', e=>{
     else if(e.key===' '){ e.preventDefault(); const v=$('video',vm); v.paused?v.play():v.pause(); }
     return;
   }
+  if(Score.isOpen()){   // نافذة «أي مجموعة جاوبت؟»: الأرقام 1-4 تختار المجموعة
+    const n=parseInt(e.key,10)||'١٢٣٤'.indexOf(e.key)+1;
+    if(n>=1&&n<=GROUPS.length){ e.preventDefault(); Score.close(); Score.add(n-1,1); }
+    else if(e.key==='Escape'){ Score.close(); }
+    return;
+  }
   const k=e.key;
   if(k==='ArrowRight'||k===' '||k==='PageDown'){ e.preventDefault(); Deck.next(); }
   else if(k==='ArrowLeft'||k==='PageUp'){ e.preventDefault(); Deck.prev(); }
@@ -2066,6 +2207,7 @@ document.addEventListener('keydown', e=>{
   else if(k==='ت'||e.code==='KeyJ'){ e.preventDefault(); clap(); }
   else if(e.code==='KeyF'){ toggleFull(); }
   else if(e.code==='KeyN'){ $('#notes').classList.toggle('show'); }
+  else if(e.code==='KeyG'){ Score.toggle(); }
   else { const c=Deck.ctx[Deck.cur]; if(c && c.keys && c.keys(k)) e.preventDefault(); }
 });
 

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة الدروس | التقنية الرقمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#7C3AED; --p2:#8B5CF6; --p3:#C4B5FD; --p4:#EDE9FE; --p5:#F7F4FF;
+  --deep:#4C1D95; --ink:#2E1065; --muted:#6B5B95;
+  --amber:#F59E0B; --pink:#EC4899;
+  --shadow:0 12px 34px rgba(76,29,149,.13);
+  --font:'Cairo','Tajawal','Segoe UI',Tahoma,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--font);color:var(--ink);
+  background:
+    radial-gradient(circle at 6% 8%, #EDE9FE 0, transparent 32%),
+    radial-gradient(circle at 96% 92%, #FCE7F3 0, transparent 30%),
+    radial-gradient(circle at 92% 6%, #E0F2FE 0, transparent 22%),
+    #FBFAFF;
+  background-attachment:fixed;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+
+.wrap{max-width:1280px;margin:0 auto;padding:clamp(24px,4vw,56px) clamp(18px,4vw,48px) 64px}
+
+/* الرأس */
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,44px)}
+.brand .kicker{display:inline-block;background:var(--p);color:#fff;font-weight:800;font-size:15px;padding:4px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(124,58,237,.3)}
+.brand h1{margin:10px 0 4px;font-size:clamp(32px,4.4vw,56px);font-weight:900;line-height:1.2}
+.brand h1 .hl{color:var(--p)}
+.brand p{margin:0;color:var(--muted);font-size:clamp(15px,1.4vw,19px);font-weight:600}
+.tools{display:flex;gap:10px;align-items:center}
+.ibtn{border:3px solid var(--p3);background:#fff;color:var(--p);font-weight:800;font-size:16px;padding:8px 18px;border-radius:999px;cursor:pointer;
+  box-shadow:0 4px 0 var(--p3);transition:transform .15s}
+.ibtn:hover{transform:translateY(-2px)}
+.ibtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--p3)}
+
+/* آخر درس */
+#resume{display:none;align-items:center;gap:14px;flex-wrap:wrap;background:var(--p4);border:2px dashed var(--p3);border-radius:20px;padding:12px 20px;margin-bottom:28px;font-weight:700}
+#resume.show{display:flex}
+#resume a{background:var(--p);color:#fff;padding:6px 18px;border-radius:999px;font-weight:800;box-shadow:0 4px 0 #5B21B6}
+
+/* البطاقات */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:clamp(18px,2.2vw,28px)}
+.card{position:relative;background:#fff;border-radius:28px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+  border:3px solid transparent;transition:transform .2s, border-color .2s, box-shadow .2s;animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card.ready:hover{transform:translateY(-6px);border-color:var(--p3);box-shadow:0 20px 44px rgba(76,29,149,.2)}
+.cover{position:relative;display:flex;align-items:center;justify-content:center;height:170px;font-size:84px;color:#fff;
+  background:linear-gradient(135deg,var(--c1),var(--c2))}
+.cover .num{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);color:#fff;font-weight:800;font-size:15px;padding:4px 14px;border-radius:999px}
+.cover .key{position:absolute;top:14px;left:16px;width:34px;height:34px;display:grid;place-items:center;background:rgba(255,255,255,.22);border-radius:10px;font-size:16px;font-weight:800}
+.body{padding:20px 24px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{margin:0;font-size:26px;font-weight:900;line-height:1.3}
+.body .sub{margin:0;color:var(--muted);font-weight:600;font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.meta span{background:var(--p5);color:var(--deep);font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px}
+.res{margin-top:6px}
+.res summary{cursor:pointer;color:var(--p);font-weight:800;font-size:15px;list-style:none;display:inline-flex;gap:6px;align-items:center}
+.res summary::-webkit-details-marker{display:none}
+.res summary::before{content:'◂';transition:transform .2s;display:inline-block}
+.res[open] summary::before{transform:rotate(-90deg)}
+.res ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.res li a{display:flex;gap:8px;align-items:center;padding:7px 12px;border-radius:12px;background:var(--p5);font-weight:700;font-size:14px;transition:background .15s}
+.res li a:hover{background:var(--p4)}
+.go{margin-top:auto;padding-top:12px}
+.go a{display:block;text-align:center;background:var(--p);color:#fff;font-weight:800;font-size:20px;padding:12px;border-radius:18px;
+  box-shadow:0 5px 0 #5B21B6, 0 10px 20px rgba(124,58,237,.25);transition:transform .15s}
+.go a:hover{transform:translateY(-2px)}
+.go a:active{transform:translateY(4px);box-shadow:0 1px 0 #5B21B6}
+.card.soon{opacity:.75}
+.card.soon .cover{filter:grayscale(.5)}
+.card.soon .go span{display:block;text-align:center;background:var(--p4);color:var(--muted);font-weight:800;font-size:18px;padding:12px;border-radius:18px}
+
+footer{margin-top:44px;text-align:center;color:var(--muted);font-size:14px;font-weight:600}
+footer b{background:#fff;border:2px solid var(--p3);border-radius:8px;padding:0 8px;margin:0 2px}
+
+@media (prefers-reduced-motion: reduce){ .card{animation:none} .card,.go a,.ibtn{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <span class="kicker" id="kicker"></span>
+      <h1>مكتبة <span class="hl">الدروس</span> 📚</h1>
+      <p id="tagline"></p>
+    </div>
+    <div class="tools">
+      <button class="ibtn" id="btnFull" title="ملء الشاشة (F)">⛶ ملء الشاشة</button>
+    </div>
+  </header>
+
+  <div id="resume"></div>
+  <main class="grid" id="grid"></main>
+
+  <footer>اضغطي رقم الدرس <b>1</b> <b>2</b> <b>3</b>… لفتحه مباشرة · وداخل أي درس اضغطي 🏠 أو حرف <b>H</b> للرجوع للمكتبة</footer>
+</div>
+
+<script>
+/* ==========================================================================
+   ⚙️ إعدادات المكتبة — عدّلي هنا فقط
+   --------------------------------------------------------------------------
+   • لإضافة درس جديد: انسخي كتلة { ... } والصقيها، ثم غيّري path إلى مسار ملف الدرس.
+   • ready:false  ← يظهر الدرس بعلامة «قريبًا» ولا يُفتح.
+   • c1 / c2      ← لونا غلاف البطاقة.
+   • resources    ← ملفات مساندة (أوراق عمل، كتاب، صفحات إضافية) تظهر تحت الدرس.
+   ========================================================================== */
+const LIBRARY = {
+  kicker:  'التقنية الرقمية',
+  tagline: 'الصف الأول الثانوي — اختاري الدرس لبدء العرض'
+};
+
+const LESSONS = [
+  {
+    num: 'الدرس الثاني', icon: '🤖', c1: '#7C3AED', c2: '#EC4899',
+    title: 'الذكاء الاصطناعي', sub: 'حين تتعلّم الآلة',
+    teacher: 'أ. منيرة العتيبي', grade: 'الصف الأول الثانوي',
+    path: 'ai/index.html', ready: true,
+    resources: [
+      { icon:'🤖', t:'روبوت الترحيب والتقييم', path:'ai/robot/index.html' },
+      { icon:'🖨️', t:'ورقة الروبوت للطباعة',   path:'ai/robot/sheet.html' },
+      { icon:'🧪', t:'شريحة: درّبي الآلة بنفسك', path:'ai/ai-training-slide.html' },
+      { icon:'📘', t:'الكتاب',                  path:'ai/book.pdf' },
+      { icon:'🎛️', t:'المراقبة والتحكم',        path:'ai/المراقبة والتحكم.pdf' },
+      { icon:'📄', t:'ورقة الروبوت',            path:'ai/ورقة الروبوت٢.pdf' },
+      { icon:'📋', t:'ورقة الزيارة — أهداف واستراتيجيات الدرس', path:'ai/ورقة الزيارة - أهداف واستراتيجيات الدرس.pdf' }
+    ]
+  },
+  {
+    num: 'الدرس الثالث', icon: '🚀', c1: '#0EA5E9', c2: '#7C3AED',
+    title: 'التقنيات الناشئة', sub: 'تقنيات تصنع المستقبل',
+    teacher: 'أ. منيرة العتيبي', grade: 'الصف الأول الثانوي',
+    path: 'new-tech/index.html', ready: true,
+    resources: []
+  },
+  {
+    num: 'الدرس الرابع', icon: '🌱', c1: '#10B981', c2: '#0EA5E9',
+    title: 'الصحة والبيئة', sub: 'التقنية بين صحتي وبيئتي',
+    teacher: 'أ. منيرة العتيبي', grade: 'الصف الأول الثانوي',
+    path: 'health/index.html', ready: true,
+    resources: []
+  }
+];
+
+/* ========================= لا حاجة للتعديل تحت هذا السطر ========================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const href = p => encodeURI(p);
+const LAST_KEY = 'lessonLibrary.last';
+
+$('#kicker').textContent = LIBRARY.kicker;
+$('#tagline').textContent = LIBRARY.tagline;
+
+const ready = LESSONS.filter(l => l.ready);
+
+$('#grid').innerHTML = LESSONS.map((l, i) => {
+  const k = l.ready ? ready.indexOf(l) + 1 : 0;
+  const meta = [l.grade].filter(Boolean).map(m => `<span>${esc(m)}</span>`).join('');
+  const res = (l.resources || []).length ? `
+      <details class="res">
+        <summary>ملفات الدرس (${l.resources.length})</summary>
+        <ul>${l.resources.map(r => `<li><a href="${href(r.path)}" target="_blank" rel="noopener">${r.icon || '📄'} ${esc(r.t)}</a></li>`).join('')}</ul>
+      </details>` : '';
+  const go = l.ready
+    ? `<a href="${href(l.path)}" data-open="${i}">ابدئي الدرس ◂</a>`
+    : `<span>قريبًا ⏳</span>`;
+  return `
+    <article class="card ${l.ready ? 'ready' : 'soon'}" style="--i:${i};--c1:${l.c1};--c2:${l.c2}">
+      <div class="cover">
+        <span class="num">${esc(l.num)}</span>
+        ${k && k < 10 ? `<span class="key" title="اختصار لوحة المفاتيح">${k}</span>` : ''}
+        <span aria-hidden="true">${l.icon}</span>
+      </div>
+      <div class="body">
+        <h2>${esc(l.title)}</h2>
+        <p class="sub">${esc(l.sub)}</p>
+        <div class="meta">${meta}</div>
+        ${res}
+        <div class="go">${go}</div>
+      </div>
+    </article>`;
+}).join('');
+
+/* تذكّر آخر درس تم فتحه */
+function remember(i){ try{ localStorage.setItem(LAST_KEY, String(i)); }catch(e){} }
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-open]');
+  if (a) remember(+a.dataset.open);
+});
+try{
+  const i = +localStorage.getItem(LAST_KEY);
+  const l = LESSONS[i];
+  if (localStorage.getItem(LAST_KEY) !== null && l && l.ready){
+    const r = $('#resume');
+    r.innerHTML = `<span>آخر درس فتحتيه: <b>${esc(l.title)}</b></span><a href="${href(l.path)}">متابعة ◂</a>`;
+    r.classList.add('show');
+  }
+}catch(e){}
+
+/* اختصارات لوحة المفاتيح: 1..9 لفتح الدرس، F لملء الشاشة */
+function toggleFull(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{}); else document.exitFullscreen?.(); }
+$('#btnFull').onclick = toggleFull;
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= ready.length){
+    const l = ready[n - 1];
+    remember(LESSONS.indexOf(l));
+    location.href = href(l.path);
+  } else if (e.code === 'KeyF') toggleFull();
+});
+</script>
+</body>
+</html>
